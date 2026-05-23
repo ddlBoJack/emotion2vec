@@ -1,6 +1,6 @@
 """
-Step 2 - extract the classification head (proj layer + labels) from a
-fine-tuned emotion2vec_plus_* checkpoint into a JSON file.
+Extract the classification head (proj layer + labels) from a fine-tuned
+emotion2vec_plus_* checkpoint into a JSON file.
 
 FunASR's model.export() exports the SSL backbone only. For the fine-tuned
 classifier variants the model architecture is:
@@ -16,7 +16,7 @@ names (read from tokens.txt) into a small JSON, so the classifier can be
 applied at inference time in any language - it's just a matmul and a softmax.
 
 Usage:
-    python 2_extract_head.py \\
+    python extract_head.py \\
         --checkpoint ~/.cache/modelscope/hub/models/iic/emotion2vec_plus_large/model.pt \\
         --tokens     ~/.cache/modelscope/hub/models/iic/emotion2vec_plus_large/tokens.txt \\
         --output     emotion2vec_head.json

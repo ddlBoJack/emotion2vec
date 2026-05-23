@@ -1,5 +1,5 @@
 """
-Step 1 - export the emotion2vec backbone to ONNX via FunASR's built-in exporter.
+Export the emotion2vec backbone to ONNX via FunASR's built-in exporter.
 
 This uses the model.export() path added in FunASR PR #2359 ("Make Emotion2vec
 support onnx", merged January 2025, shipped in funasr >= 1.2.3).
@@ -9,10 +9,10 @@ The exported ONNX represents the SSL backbone only:
     output  float32  [batch, T, embed_dim]   (frame-level features)
 
 For fine-tuned classifier variants (emotion2vec_plus_*), the proj head is NOT
-in the exported graph - extract it separately with 2_extract_head.py.
+in the exported graph - extract it separately with extract_head.py.
 
 Usage:
-    python 1_export_backbone.py --model iic/emotion2vec_plus_large
+    python export_backbone.py --model iic/emotion2vec_plus_large
 
 The file is written to the ModelScope cache directory and is named
 "emotion2vec" with no extension - rename to *.onnx for clarity.
@@ -38,7 +38,7 @@ def main() -> None:
                     help="ONNX opset version (default: 13, matches PR #2359)")
     ap.add_argument("--quantize", action="store_true",
                     help="Apply FunASR's built-in quantization during export. "
-                         "Not recommended - use 3_quantize.py for a tuned int8 build.")
+                         "Not recommended - use quantize.py for a tuned int8 build.")
     args = ap.parse_args()
 
     print(f"Loading {args.model} ...")
@@ -62,7 +62,7 @@ def main() -> None:
             print(f"\nFILE {p}  ({os.path.getsize(p) / 1e6:.1f} MB)")
 
     print("\nNote: the exported ONNX is named 'emotion2vec' with no extension.")
-    print("      Rename it to 'emotion2vec.onnx' before passing to step 3 / 4 / 5.")
+    print("      Rename it to 'emotion2vec.onnx' before passing to the next steps.")
 
 
 if __name__ == "__main__":

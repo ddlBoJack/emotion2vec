@@ -1,5 +1,5 @@
 """
-Step 4 - validate the ONNX + extracted head against FunASR ground truth.
+Validate the ONNX + extracted head against FunASR ground truth.
 
 Runs the same audio through two paths and reports per-emotion drift:
 
@@ -7,14 +7,15 @@ Runs the same audio through two paths and reports per-emotion drift:
     B) ONNX backbone + mean-pool + proj + softmax    <- hybrid recipe
 
 For the fp32 ONNX the worst-case drift should be at the fp rounding floor
-(~3e-05 on emotion2vec_plus_large). For an int8 build (step 3) expect ~1e-04
-on confident inputs, climbing on intentionally ambiguous (random-noise)
-inputs - that's a property of dynamic quantization, not a recipe bug.
+(~3e-05 on emotion2vec_plus_large). For an int8 build (from quantize.py)
+expect ~1e-04 on confident inputs, climbing on intentionally ambiguous
+(random-noise) inputs - that's a property of dynamic quantization, not a
+recipe bug.
 
 Usage:
-    python 4_validate.py --model iic/emotion2vec_plus_large \\
-                         --onnx  emotion2vec.onnx \\
-                         --head  emotion2vec_head.json
+    python validate.py --model iic/emotion2vec_plus_large \\
+                       --onnx  emotion2vec.onnx \\
+                       --head  emotion2vec_head.json
 """
 
 import argparse

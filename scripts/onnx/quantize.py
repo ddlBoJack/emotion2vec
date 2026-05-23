@@ -1,5 +1,5 @@
 """
-Step 3 (optional) - quantize the ONNX backbone to int8 (dynamic), with two
+Optionally quantize the ONNX backbone to int8 (dynamic), with two
 refinements that keep drift small.
 
 Two important refinements vs. a naive `op_types_to_quantize=['MatMul']`:
@@ -16,7 +16,7 @@ Two important refinements vs. a naive `op_types_to_quantize=['MatMul']`:
      tensor. Standard practice for transformer weights, lower drift.
 
 Usage:
-    python 3_quantize.py --input emotion2vec.onnx --output emotion2vec.int8.onnx
+    python quantize.py --input emotion2vec.onnx --output emotion2vec.int8.onnx
 
 Typical result: ~3x size reduction (e.g. 649 MB -> 195 MB).
 """

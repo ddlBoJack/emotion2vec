@@ -1,6 +1,6 @@
 """
-Step 5 - minimal standalone inference: WAV file -> emotion label, using only
-the exported ONNX backbone + extracted head JSON. No FunASR, no PyTorch at
+Minimal standalone inference: WAV file -> emotion label, using only the
+exported ONNX backbone + extracted head JSON. No FunASR, no PyTorch at
 runtime - just onnxruntime + numpy.
 
 This is what you'd ship to production. The whole "classifier" portion is
@@ -11,9 +11,9 @@ FunASR's export_forward, so feeding raw 16 kHz Float32 samples is correct -
 no preprocessing required.
 
 Usage:
-    python 5_inference_example.py --onnx emotion2vec.onnx \\
-                                  --head emotion2vec_head.json \\
-                                  --wav  some_clip_16k_mono.wav
+    python inference_example.py --onnx emotion2vec.onnx \\
+                                --head emotion2vec_head.json \\
+                                --wav  some_clip_16k_mono.wav
 """
 
 import argparse
