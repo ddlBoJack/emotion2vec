@@ -1,0 +1,5 @@
+funasr>=1.2.3
+torch>=2.0
+onnx>=1.14
+onnxruntime>=1.16
+numpy<2
